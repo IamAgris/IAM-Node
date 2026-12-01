@@ -1,0 +1,24 @@
+name: ci
+
+on:
+  push:
+    branches: [main, testing]
+  pull_request:
+    branches: [main, testing]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install
+        run: npm install --ignore-scripts || true
+      - name: Test
+        run: npm test --if-present
+      - name: Record evidence metadata
+        run: |
+          echo "commit=$GITHUB_SHA"
+          echo "ref=$GITHUB_REF"

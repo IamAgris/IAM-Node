@@ -1,0 +1,18 @@
+{
+  "name": "iam-node",
+  "private": true,
+  "version": "0.0.0-proposed",
+  "description": "PROPOSED independent IAM Node platform - non-authoritative scaffold",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "lint": "echo \"lint not configured yet\"",
+    "build": "echo \"build not configured yet\""
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
