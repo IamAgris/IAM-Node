@@ -53,5 +53,17 @@ export class P2PTransport {
     return { ok: true };
   }
 
-  enqueueOffline(envelope) { this.offlineQueue.enqueue(envelope); return { queued: true, size: this.offlineQueue.size() }; }
+  assertNotRevoked(nodeId = this.nodeId) {
+    if (this.revocations.isRevoked(nodeId)) {
+      return { ok: false, reason: "revoked_node", nodeId };
+    }
+    return { ok: true };
+  }
+
+  enqueueOffline(envelope) {
+    const rev = this.assertNotRevoked(this.nodeId);
+    if (!rev.ok) return { queued: false, ...rev };
+    this.offlineQueue.enqueue(envelope);
+    return { queued: true, size: this.offlineQueue.size() };
+  }
 }

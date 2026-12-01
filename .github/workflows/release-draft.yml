@@ -1,0 +1,41 @@
+name: release-draft
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Proposed release tag (no production claim)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: npm install --ignore-scripts || true
+      - run: npm test --if-present
+      - name: Generate SHA256SUMS
+        run: |
+          mkdir -p dist
+          git archive --format=tar.gz -o dist/iam-node-${{ inputs.tag }}.tar.gz HEAD
+          (cd dist && sha256sum * > SHA256SUMS)
+      - name: SBOM placeholder
+        run: |
+          echo "SBOM generation requires owner-approved tooling (Syft/CycloneDX/SPDX)."
+          echo "No signing performed. No production release claim." > dist/SBOM_STATUS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: iam-node-draft-${{ inputs.tag }}
+          path: dist/*
+      - name: Evidence
+        run: |
+          echo "commit=$GITHUB_SHA"
+          echo "tag=${{ inputs.tag }}"
+          echo "STATUS=DRAFT_NO_SIGNATURE_NO_PRODUCTION_CLAIM"

@@ -49,3 +49,14 @@ test("offline queue stores messages", () => {
   assert.equal(drained.length, 1);
   assert.equal(a.offlineQueue.size(), 0);
 });
+
+test("revoked local node cannot enqueue protected offline ops", () => {
+  const rev = new RevocationStore();
+  rev.revoke("a");
+  const a = new P2PTransport({ nodeId: "a", hmacSecret: "shared", revocations: rev });
+  const env = a.sign("event", { x: 1 });
+  const res = a.enqueueOffline(env);
+  assert.equal(res.queued, false);
+  assert.equal(res.reason, "revoked_node");
+  assert.equal(a.offlineQueue.size(), 0);
+});

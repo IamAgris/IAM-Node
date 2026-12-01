@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "IAM Node Config (PROPOSED)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["nodeId", "maincoreBaseUrl", "transport"],
+  "properties": {
+    "nodeId": { "type": "string", "minLength": 1 },
+    "maincoreBaseUrl": { "type": "string", "format": "uri" },
+    "transport": {
+      "type": "object",
+      "required": ["mode"],
+      "properties": {
+        "mode": { "type": "string", "enum": ["hmac-compat", "ed25519-attested"] },
+        "hmacSecretEnv": { "type": "string" },
+        "ed25519PrivateKeyPath": { "type": "string" },
+        "attestationPath": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "offline": {
+      "type": "object",
+      "properties": {
+        "queueEnabled": { "type": "boolean", "default": true },
+        "enforceRevocationWhileDisconnected": { "type": "boolean", "default": true }
+      },
+      "additionalProperties": false
+    }
+  }
+}
