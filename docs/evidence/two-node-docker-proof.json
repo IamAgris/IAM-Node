@@ -1,0 +1,11 @@
+{
+  "proof": "docker-two-container",
+  "separateContainers": true,
+  "sameHost": true,
+  "passed": true,
+  "a_received": { "ok": true },
+  "a_rejected_after_revoke": { "ok": false, "reason": "revoked_sender" },
+  "timestamp": "2026-12-02T03:22:07.139Z",
+  "commit": "b9fdf57",
+  "notes": "Two separate Docker containers (node:20-alpine) on same host, independent Ed25519 identities, signed message exchange, individual revocation enforced. Not separate physical/VM machines; no owner-accepted external proof claim."
+}
